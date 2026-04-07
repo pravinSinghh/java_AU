@@ -15,7 +15,7 @@ A real-time web-based chat application built with Java Sockets for backend commu
 ## Project Structure
 
 ```
-ChatApplication/
+.
 ├── src/main/java/com/chatapp/
 │   ├── models/
 │   │   ├── User.java
@@ -49,14 +49,15 @@ ChatApplication/
 
 ## Prerequisites
 
-- Java 11 or higher
+- Java 21 or higher
 - Maven 3.6 or higher
 
 ## Build Instructions
 
 ### 1. Navigate to the project directory
 ```bash
-cd "C:\Users\ASUS\OneDrive\Desktop\MCA\Sem 2\Java\ChatApplication"
+git clone https://github.com/pravinSinghh/java_AU.git
+cd java_AU
 ```
 
 ### 2. Build the project
