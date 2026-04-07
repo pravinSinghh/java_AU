@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#0d1b2a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Java Chat Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section active">
+            <div class="login-box">
+                <h1>Java Chat Application</h1>
+                <p class="subtitle">Connect and Chat in Real-time</p>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="usernameInput">Username:</label>
+                        <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="20">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roomInput">Chat Room:</label>
+                        <select id="roomInput">
+                            <option value="general">General Chat</option>
+                            <option value="tech">Tech Discussion</option>
+                            <option value="casual">Casual Chat</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="custom">Custom Room</option>
+                        </select>
+                    </div>
+
+                    <div id="customRoomDiv" class="form-group" style="display:none;">
+                        <label for="customRoomInput">Room Name:</label>
+                        <input type="text" id="customRoomInput" placeholder="Enter custom room name" maxlength="30">
+                    </div>
+                    
+                    <button id="joinBtn" class="btn btn-primary">Join Chat</button>
+                </div>
+                
+                <div id="loginError" class="error-message" style="display:none;"></div>
+                <div class="info-box">
+                    <p><strong>Welcome!</strong> Enter your username and select a chat room to start chatting with others.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chatSection" class="chat-section">
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="room-pill">
+                        <span class="room-dot"></span>
+                        <span id="roomTagDisplay">general</span>
+                    </div>
+                    <h2 id="roomNameDisplay">General Chat</h2>
+                    <span id="userCountDisplay" class="user-count">0 users online</span>
+                </div>
+                <div class="header-right">
+                    <button id="toggleUsersBtn" class="btn btn-ghost" title="Toggle users panel">Users</button>
+                    <span id="currentUserDisplay" class="current-user">You: </span>
+                    <button id="leaveBtn" class="btn btn-secondary">Leave</button>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <aside id="sidebar" class="sidebar">
+                    <div class="sidebar-top">
+                        <h3>Online Users</h3>
+                        <span class="live-chip">Live</span>
+                    </div>
+
+                    <div class="room-insights">
+                        <div class="insight-card">
+                            <span class="insight-label">Messages</span>
+                            <strong id="messageCountStat">0</strong>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-label">You Sent</span>
+                            <strong id="yourCountStat">0</strong>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-label">Theme</span>
+                            <strong id="themeStat">General</strong>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-label">Last Activity</span>
+                            <strong id="lastActivityStat">--</strong>
+                        </div>
+                    </div>
+
+                    <div id="usersList" class="users-list">
+                        <!-- Users will be listed here -->
+                    </div>
+                </aside>
+
+                <div class="main-chat">
+                    <div class="activity-strip">
+                        <span class="strip-dot"></span>
+                        <span id="roomPulseText">Room pulse: waiting for messages</span>
+                    </div>
+
+                    <div id="messagesContainer" class="messages-container">
+                        <div id="welcomeCard" class="welcome-card">
+                            <h3>Room is ready</h3>
+                            <p>Start the conversation with a quick hello.</p>
+                        </div>
+                        <!-- Messages will be displayed here -->
+                    </div>
+
+                    <div class="message-input-area">
+                        <div class="input-shell">
+                            <input type="text" id="messageInput" placeholder="Drop a message into the room..." autocomplete="off">
+                            <span class="input-hint">Press Enter to send</span>
+                        </div>
+                        <button id="sendBtn" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status" style="display:none;">
+            <span class="status-indicator"></span>
+            <span id="statusText">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
